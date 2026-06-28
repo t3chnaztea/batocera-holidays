@@ -1,0 +1,2 @@
+def register(suite):
+    pass
