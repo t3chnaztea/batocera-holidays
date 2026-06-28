@@ -90,6 +90,21 @@ def test_backup_written_once():
         assert len(baks) == 1
 
 
+def test_backup_once_across_switch():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d)
+        roms, seasons = _setup(tmp)
+        # Two real, distinct edits: halloween shows Spooky, then christmas
+        # re-hides Spooky and shows Santa. Both mutate the file, but only ONE
+        # .bak may ever exist.
+        r1 = engine.apply_edits("halloween", seasons, roms, tmp)
+        r2 = engine.apply_edits("christmas", seasons, roms, tmp)
+        assert "nes" in r1["changed_files"]
+        assert "nes" in r2["changed_files"]
+        baks = list((roms / "nes").glob("gamelist.xml.bak-holidays-*"))
+        assert len(baks) == 1
+
+
 def test_injects_hidden_when_absent():
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
@@ -110,4 +125,5 @@ def register(suite):
     suite.check("engine.untouched_block_byte_identical", test_untouched_block_byte_identical)
     suite.check("engine.idempotent_reapply", test_idempotent_reapply)
     suite.check("engine.backup_written_once", test_backup_written_once)
+    suite.check("engine.backup_once_across_switch", test_backup_once_across_switch)
     suite.check("engine.injects_hidden_when_absent", test_injects_hidden_when_absent)

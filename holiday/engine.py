@@ -65,7 +65,7 @@ def _systems(active: set[str], inactive: set[str]) -> set[str]:
 def _process(gl: Path, system: str, active: set[str], inactive: set[str]) -> tuple[int, int]:
     if not gl.is_file():
         return (0, 0)
-    text = gl.read_text(encoding="utf-8", errors="replace")
+    text = gl.read_text(encoding="utf-8", errors="surrogateescape")
     shown = hidden = 0
     parts: list[str] = []
     last = 0
@@ -90,9 +90,9 @@ def _process(gl: Path, system: str, active: set[str], inactive: set[str]) -> tup
     # One-time backup, then atomic write.
     bak = gl.with_name(gl.name + f".bak-holidays-{time.strftime('%Y%m%d-%H%M%S')}")
     if not any(gl.parent.glob(gl.name + ".bak-holidays-*")):
-        bak.write_text(text, encoding="utf-8")
+        bak.write_text(text, encoding="utf-8", errors="surrogateescape")
     tmp = gl.with_suffix(gl.suffix + ".tmp")
-    with tmp.open("w", encoding="utf-8") as f:
+    with tmp.open("w", encoding="utf-8", errors="surrogateescape") as f:
         f.write(new_text)
         f.flush()
         os.fsync(f.fileno())
