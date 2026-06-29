@@ -7,7 +7,7 @@
 set -eu
 
 HOLIDAY_HOME="${HOLIDAY_HOME:-/userdata/system/holiday}"
-SERVICE_DIR="/userdata/system/services"
+SERVICE_DIR="${SERVICE_DIR:-/userdata/system/services}"
 SERVICE="$SERVICE_DIR/custom_service"
 SRC_URL="${SRC_URL:-https://raw.githubusercontent.com/t3chnaztea/batocera-holidays/main}"
 REPO_URL="${REPO_URL:-https://github.com/t3chnaztea/batocera-holidays}"
@@ -56,10 +56,7 @@ seed_config() {
 }
 
 register_service() {
-    if ! mkdir -p "$SERVICE_DIR" 2>/dev/null; then
-        log "note: $SERVICE_DIR not writable; skipping custom_service registration (run on Batocera box)"
-        return 0
-    fi
+    mkdir -p "$SERVICE_DIR"
     [ -f "$SERVICE" ] || { printf '#!/bin/sh\n' > "$SERVICE"; chmod +x "$SERVICE"; }
     if ! grep -q "$MARK_BEGIN" "$SERVICE"; then
         {

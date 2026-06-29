@@ -4,6 +4,9 @@
 # Env: HOLIDAY_HOME (install root), HOLIDAY_PYROOT (python module root; defaults to HOLIDAY_HOME).
 
 HOLIDAY_HOME="${HOLIDAY_HOME:-/userdata/system/holiday}"
+# Bridge: the Python CLI reads config/state/override/log from HOLIDAY_DIR. Pin it to the
+# install root so a relocated install (HOLIDAY_HOME=/some/other/path) still reads its own config.
+export HOLIDAY_DIR="${HOLIDAY_DIR:-$HOLIDAY_HOME}"
 PYROOT="${HOLIDAY_PYROOT:-$HOLIDAY_HOME}"
 
 while true; do

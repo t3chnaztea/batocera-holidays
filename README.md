@@ -130,6 +130,8 @@ To build one from scratch:
 
 Candidate CSV files (`*-candidates.csv`) are gitignored and stay local.
 
+**Note for raw-clone evaluators:** this repo ships `pools/halloween.example.txt` and `pools/christmas.example.txt`, but `seasons.toml` references `pools/halloween.txt` / `pools/christmas.txt`. `install.sh` seeds those real names automatically. If you're evaluating from a bare clone without running install, copy `pools/<season>.example.txt` to `pools/<season>.txt` first, or `preview`/`apply` won't find a pool to read.
+
 ---
 
 ## Safety guarantees
@@ -143,11 +145,17 @@ Candidate CSV files (`*-candidates.csv`) are gitignored and stay local.
 
 ## Environment variables
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `HOLIDAY_DIR` | `/userdata/system/holiday` | Config, state, and log root |
-| `SEASONS_TOML` | `$HOLIDAY_DIR/seasons.toml` | Override config file location |
-| `ROMS_DIR` | `/userdata/roms` | Root of the ROM tree |
+| Variable | Read by | Default | Purpose |
+|---|---|---|---|
+| `HOLIDAY_HOME` | install.sh, service loop | `/userdata/system/holiday` | Install root: where the package is copied and `seasons.toml`/pools are seeded |
+| `HOLIDAY_DIR` | Python CLI | `/userdata/system/holiday` | Where the CLI reads config, `state`, `override`, and `holiday.log` |
+| `SEASONS_TOML` | Python CLI | `$HOLIDAY_DIR/seasons.toml` | Override the config file location directly |
+| `ROMS_DIR` | Python CLI | `/userdata/roms` | Root of the ROM tree |
+| `SERVICE_DIR` | install.sh | `/userdata/system/services` | Where `custom_service` lives (advanced/testing override) |
+
+`HOLIDAY_HOME` (install) and `HOLIDAY_DIR` (CLI) point at the same path by default, so a standard install needs neither. The service loop exports `HOLIDAY_DIR` from `HOLIDAY_HOME` automatically, so the 12h loop always reads the right config even for a relocated install.
+
+**For a relocated install:** pass `HOLIDAY_HOME=/your/path` at install time (e.g. `HOLIDAY_HOME=/userdata/system/holiday-rotation sh install.sh install`). For manual CLI calls in that relocated install, also `export HOLIDAY_DIR=/your/path` so the CLI reads from the same place.
 
 ---
 
