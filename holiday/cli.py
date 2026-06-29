@@ -43,7 +43,7 @@ def read_override() -> str:
 
 def set_override(name: str | None) -> None:
     f = config.override_file()
-    if name:
+    if name is not None:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(name + "\n", encoding="utf-8")
     else:
@@ -58,12 +58,14 @@ def effective_state(seasons, mm, dd) -> str:
 
 
 def status_dict(seasons, mm, dd) -> dict:
+    ovr = read_override()
+    cal = schedule.active_season(seasons, mm, dd)
     nm, nd, ns = schedule.next_transition(seasons, mm, dd)
     return {
         "applied": read_state(),
-        "calendar": schedule.active_season(seasons, mm, dd),
-        "override": read_override(),
-        "effective": effective_state(seasons, mm, dd),
+        "calendar": cal,
+        "override": ovr,
+        "effective": ovr or cal,
         "next": {"date": f"{nm:02d}-{nd:02d}", "season": ns},
     }
 
