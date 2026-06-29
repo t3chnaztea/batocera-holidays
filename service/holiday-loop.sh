@@ -1,0 +1,17 @@
+#!/bin/sh
+# batocera-holidays drift loop. Installed into Batocera's custom_service.
+# Every 12h: if the effective state differs from what's applied, reconcile.
+# Env: HOLIDAY_DIR, ROMS_DIR, SEASONS_TOML, HOLIDAY_PY (python module path root).
+
+HOLIDAY_HOME="${HOLIDAY_HOME:-/userdata/system/holiday}"
+PYROOT="${HOLIDAY_PYROOT:-$HOLIDAY_HOME}"
+
+while true; do
+    EFFECTIVE=$(cd "$PYROOT" && python3 -m holiday status --json 2>/dev/null \
+        | python3 -c 'import sys,json; print(json.load(sys.stdin)["effective"])' 2>/dev/null)
+    CURRENT=$(cat "$HOLIDAY_HOME/state" 2>/dev/null || echo "")
+    if [ -n "$EFFECTIVE" ] && [ "$EFFECTIVE" != "$CURRENT" ]; then
+        (cd "$PYROOT" && python3 -m holiday apply >> "$HOLIDAY_HOME/holiday.log" 2>&1)
+    fi
+    sleep 43200   # 12h; transitions are date-boundary events
+done
