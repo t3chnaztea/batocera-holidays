@@ -177,5 +177,5 @@ def main(argv=None) -> int:
 
 
 def _gl_paths(gl: Path, system: str) -> set[str]:
-    text = gl.read_text(encoding="utf-8", errors="replace")
+    text = gl.read_text(encoding="utf-8", errors="surrogateescape")
     return {engine.normalize_path(system, m.group(1)) for m in engine.PATH_RE.finditer(text)}

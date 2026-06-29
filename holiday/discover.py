@@ -6,9 +6,10 @@ import csv
 import re
 from pathlib import Path
 
+from . import engine
 from .config import Season
 
-_GAME = re.compile(r"<game[^>]*>(.*?)</game>", re.S)
+_GAME = re.compile(r"<game\b[^>]*>(.*?)</game>", re.S)
 _NAME = re.compile(r"<name>([^<]+)</name>")
 _PATH = re.compile(r"<path>([^<]+)</path>")
 _HIDDEN = re.compile(r"<hidden>true</hidden>")
@@ -28,12 +29,11 @@ def scan_text(system: str, gamelist_text: str, keywords: list[str]) -> list[dict
         hits = [k for k, rx in pats if rx.search(name)]
         if not hits:
             continue
-        rom_rel = pm.group(1).strip().lstrip("./")
         rows.append({
             "system": system,
             "name": name,
             "hidden": "true" if _HIDDEN.search(block) else "false",
-            "rom_path": f"{system}/{rom_rel}",
+            "rom_path": engine.normalize_path(system, pm.group(1)),
             "keywords_matched": "|".join(hits),
         })
     return rows
@@ -43,7 +43,7 @@ def discover(season: Season, roms: Path, out_dir: Path) -> Path:
     rows: list[dict] = []
     for gl in sorted(Path(roms).glob("*/gamelist.xml")):
         system = gl.parent.name
-        text = gl.read_text(encoding="utf-8", errors="replace")
+        text = gl.read_text(encoding="utf-8", errors="surrogateescape")
         rows.extend(scan_text(system, text, list(season.keywords)))
     rows.sort(key=lambda r: (r["hidden"] != "true", r["system"], r["name"].lower()))
     out = Path(out_dir) / f"{season.name}-candidates.csv"

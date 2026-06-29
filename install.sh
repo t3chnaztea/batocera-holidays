@@ -37,7 +37,10 @@ seed_config() {
         if [ -f ./seasons.example.toml ]; then
             cp ./seasons.example.toml "$HOLIDAY_HOME/seasons.toml"
             mkdir -p "$HOLIDAY_HOME/pools"
-            cp -r ./pools/. "$HOLIDAY_HOME/pools/"
+            for ex in ./pools/*.example.txt; do
+                base=$(basename "$ex" .example.txt)
+                cp "$ex" "$HOLIDAY_HOME/pools/$base.txt"
+            done
         else
             tmp=$(mktemp -d)
             trap 'rm -rf "$tmp"' EXIT
@@ -61,7 +64,7 @@ register_service() {
     if ! grep -q "$MARK_BEGIN" "$SERVICE"; then
         {
             printf '%s\n' "$MARK_BEGIN"
-            printf "HOLIDAY_HOME='%s' sh '%s/service/holiday-loop.sh' &\n" "$HOLIDAY_HOME" "$HOLIDAY_HOME"
+            printf "pgrep -f holiday-loop.sh >/dev/null 2>&1 || HOLIDAY_HOME='%s' sh '%s/service/holiday-loop.sh' &\n" "$HOLIDAY_HOME" "$HOLIDAY_HOME"
             printf '%s\n' "$MARK_END"
         } >> "$SERVICE"
         log "registered holiday loop in custom_service"

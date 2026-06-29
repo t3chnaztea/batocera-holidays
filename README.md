@@ -9,7 +9,7 @@ Seasonal gamelist rotation for Batocera cabinets. Hides and shows curated ROM po
 ## Requirements
 
 - Python 3.11 or later (uses `tomllib`, stdlib only — no pip installs)
-- Batocera v39+ (any version with EmulationStation and `custom_service` support)
+- Batocera v43+ (the 12h loop registers into the `custom_service` services mechanism, which landed at v43; earlier versions used `custom.sh`)
 
 ---
 
