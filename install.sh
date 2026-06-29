@@ -56,7 +56,10 @@ seed_config() {
 }
 
 register_service() {
-    mkdir -p "$SERVICE_DIR"
+    if ! mkdir -p "$SERVICE_DIR" 2>/dev/null; then
+        log "note: $SERVICE_DIR not writable; skipping custom_service registration (run on Batocera box)"
+        return 0
+    fi
     [ -f "$SERVICE" ] || { printf '#!/bin/sh\n' > "$SERVICE"; chmod +x "$SERVICE"; }
     if ! grep -q "$MARK_BEGIN" "$SERVICE"; then
         {

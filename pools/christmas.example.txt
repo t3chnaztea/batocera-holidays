@@ -1,0 +1,4 @@
+# Example Christmas pool. One system-relative ROM path per line.
+# Build your own with: python3 -m holiday discover christmas
+# then prune <christmas-candidates.csv> into this file.
+megadrive/Home Alone (USA, Europe).zip

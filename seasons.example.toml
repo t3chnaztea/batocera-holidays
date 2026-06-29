@@ -1,0 +1,24 @@
+# batocera-holidays — define your seasons here.
+# Overlap rule: the FIRST matching season in this file wins.
+# Dates are MM-DD. If end < start, the window wraps the new year.
+
+[[season]]
+name     = "halloween"
+start    = "09-15"
+end      = "10-31"
+pool     = "pools/halloween.txt"
+keywords = ["halloween","haunted","zombie","dracula","frankenstein","vampire",
+            "witch","spook","pumpkin","nightmare","ghoul","ghost","graveyard",
+            "chiller","elvira","werewolf","mummy","castlevania","resident evil",
+            "silent hill","alone in the dark","clock tower","friday the 13",
+            "texas chainsaw","nosferatu","buffy","evil dead","splatterhouse",
+            "monster","horror"]
+
+[[season]]
+name     = "christmas"
+start    = "11-01"
+end      = "01-01"          # wraps: stays up through New Year's Day
+pool     = "pools/christmas.txt"
+keywords = ["christmas","santa","xmas","reindeer","grinch","home alone","jingle",
+            "sleigh","nightmare before","daze before","elf bowling","north pole",
+            "elf","snowman","noel"]

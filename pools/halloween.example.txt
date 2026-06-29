@@ -1,0 +1,4 @@
+# Example Halloween pool. One system-relative ROM path per line.
+# Build your own with: python3 -m holiday discover halloween
+# then prune <halloween-candidates.csv> into this file.
+nes/Home Alone (USA).zip
