@@ -1,7 +1,7 @@
 #!/bin/sh
 # batocera-holidays drift loop. Installed into Batocera's custom_service.
 # Every 12h: if the effective state differs from what's applied, reconcile.
-# Env: HOLIDAY_DIR, ROMS_DIR, SEASONS_TOML, HOLIDAY_PY (python module path root).
+# Env: HOLIDAY_HOME (install root), HOLIDAY_PYROOT (python module root; defaults to HOLIDAY_HOME).
 
 HOLIDAY_HOME="${HOLIDAY_HOME:-/userdata/system/holiday}"
 PYROOT="${HOLIDAY_PYROOT:-$HOLIDAY_HOME}"
