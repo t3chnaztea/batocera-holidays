@@ -1,6 +1,6 @@
 # batocera-holidays
 
-Seasonal gamelist rotation for Batocera cabinets. Hides and shows curated ROM pools based on the calendar — Halloween games in October, Christmas games in December, nothing extra the rest of the year. Works by toggling `<hidden>true|false</hidden>` in EmulationStation gamelist.xml files. Only the `<hidden>` tag is ever touched; all other bytes are preserved.
+Seasonal gamelist rotation for Batocera cabinets. Hides and shows curated ROM pools based on the calendar: Halloween games in October, Christmas games in December, nothing extra the rest of the year. Works by toggling `<hidden>true|false</hidden>` in EmulationStation gamelist.xml files. Only the `<hidden>` tag is ever touched; all other bytes are preserved.
 
 **Why attract mode?** A cabinet running unattended cycles through available games as a screensaver. With `batocera-holidays`, that loop naturally surfaces seasonal content right before the holiday and goes quiet after. No manual intervention needed once the pools are built.
 
@@ -8,7 +8,7 @@ Seasonal gamelist rotation for Batocera cabinets. Hides and shows curated ROM po
 
 ## Requirements
 
-- Python 3.11 or later (uses `tomllib`, stdlib only — no pip installs)
+- Python 3.11 or later (uses `tomllib`, stdlib only, no pip installs)
 - Batocera v43+ (the 12h loop registers into the `custom_service` services mechanism, which landed at v43; earlier versions used `custom.sh`)
 
 ---
@@ -158,6 +158,14 @@ Candidate CSV files (`*-candidates.csv`) are gitignored and stay local.
 **For a relocated install:** pass `HOLIDAY_HOME=/your/path` at install time (e.g. `HOLIDAY_HOME=/userdata/system/holiday-rotation sh install.sh install`). For manual CLI calls in that relocated install, also `export HOLIDAY_DIR=/your/path` so the CLI reads from the same place.
 
 ---
+
+## More tiny tools for home labs
+
+Agent skills: [unifi](https://github.com/t3chnaztea/unifi-skills) · [home-assistant](https://github.com/t3chnaztea/home-assistant-skills) · [batocera](https://github.com/t3chnaztea/batocera-skills) · [psn](https://github.com/t3chnaztea/awesome-psn-skills)  
+Retro cabinet: [batocera-toolbox](https://github.com/t3chnaztea/batocera-toolbox)  
+Home server: [dell-ipmi-fan-control](https://github.com/t3chnaztea/dell-ipmi-fan-control) · [plex-preroll-roulette](https://github.com/t3chnaztea/plex-preroll-roulette)  
+PlayStation: [awesome-psnstats](https://github.com/t3chnaztea/awesome-psnstats)  
+Desktop: [fastfetch-macos-gradient-hud](https://github.com/t3chnaztea/fastfetch-macos-gradient-hud)
 
 ## License
 
