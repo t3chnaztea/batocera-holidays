@@ -10,9 +10,12 @@ export HOLIDAY_DIR="${HOLIDAY_DIR:-$HOLIDAY_HOME}"
 PYROOT="${HOLIDAY_PYROOT:-$HOLIDAY_HOME}"
 
 while true; do
-    EFFECTIVE=$(cd "$PYROOT" && python3 -m holiday status --json 2>/dev/null \
+    # One status call gives both sides; "applied" is the CLI's own state file under HOLIDAY_DIR.
+    STATUS=$(cd "$PYROOT" && python3 -m holiday status --json 2>/dev/null)
+    EFFECTIVE=$(printf '%s' "$STATUS" \
         | python3 -c 'import sys,json; print(json.load(sys.stdin)["effective"])' 2>/dev/null)
-    CURRENT=$(cat "$HOLIDAY_HOME/state" 2>/dev/null || echo "")
+    CURRENT=$(printf '%s' "$STATUS" \
+        | python3 -c 'import sys,json; print(json.load(sys.stdin)["applied"])' 2>/dev/null)
     if [ -n "$EFFECTIVE" ] && [ "$EFFECTIVE" != "$CURRENT" ]; then
         (cd "$PYROOT" && python3 -m holiday apply >> "$HOLIDAY_HOME/holiday.log" 2>&1)
     fi

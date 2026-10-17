@@ -83,6 +83,7 @@ case "${1:-install}" in
     --config) log "config: $HOLIDAY_HOME/seasons.toml"; exit 0 ;;
     --uninstall)
         unregister_service
+        pkill -f "$HOLIDAY_HOME/service/holiday-loop.sh" 2>/dev/null && log "stopped running holiday loop" || true
         rm -rf "$HOLIDAY_HOME/holiday" "$HOLIDAY_HOME/service"
         if [ "${2:-}" = "--purge" ]; then rm -rf "$HOLIDAY_HOME"; log "purged config"; fi
         log "uninstalled"; exit 0 ;;
